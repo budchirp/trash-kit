@@ -1,3 +1,5 @@
+## [3.0.4](https://github.com/budchirp/trash-kit/compare/@trash-kit/ui-v3.0.3...@trash-kit/ui-v3.0.4) (2026-12-09)
+
 ## [3.0.3](https://github.com/budchirp/trash-kit/compare/@trash-kit/ui-v3.0.2...@trash-kit/ui-v3.0.3) (2026-12-09)
 
 ## [3.0.2](https://github.com/budchirp/trash-kit/compare/@trash-kit/ui-v3.0.1...@trash-kit/ui-v3.0.2) (2026-12-09)
