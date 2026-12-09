@@ -1,10 +1,8 @@
 import type React from 'react'
-import { useState } from 'react'
 
 import {
   Accordion,
   Breadcrumb,
-  Pagination,
   Row,
   Tabs,
   TabsContent,
@@ -17,8 +15,6 @@ import {
 import { Demo, DemoGrid, ShowcaseSection } from './demo'
 
 export const Navigation: React.FC = (): React.ReactNode => {
-  const [page, setPage] = useState(2)
-
   return (
     <ShowcaseSection id='navigation' title='Navigation'>
       <DemoGrid>
@@ -58,10 +54,6 @@ export const Navigation: React.FC = (): React.ReactNode => {
               { label: 'Trash Kit' }
             ]}
           />
-        </Demo>
-
-        <Demo title='Pagination'>
-          <Pagination page={page} pageCount={5} onPageChange={setPage} />
         </Demo>
 
         <Demo title='Accordion' className='md:col-span-2'>

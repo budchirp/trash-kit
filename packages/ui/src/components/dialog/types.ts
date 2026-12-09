@@ -4,7 +4,7 @@ import type { VariantProps } from 'class-variance-authority'
 
 import type { dialogStyle } from '@/components/dialog/dialog.style'
 
-export type DialogProps = Pick<VariantProps<typeof dialogStyle>, 'size'> & {
+export type DialogProps = Pick<VariantProps<typeof dialogStyle>, 'size' | 'color'> & {
   open: boolean
   onClose: () => void
   children?: ReactNode

@@ -1,7 +1,7 @@
 import type React from 'react'
 import { useState } from 'react'
 
-import { Alert, Button, Column, Grid, Progress, Row, Skeleton } from '@trash-kit/ui'
+import { Alert, Button, Column, Grid, Progress } from '@trash-kit/ui'
 
 import { Demo, DemoGrid, ShowcaseSection } from './demo'
 
@@ -50,21 +50,6 @@ export const Feedback: React.FC = (): React.ReactNode => {
             <Progress value={65} color='primary' label='Storage' showValue />
             <Progress value={50} color='secondary' size='lg' label='Secondary' showValue />
             <Progress indeterminate label='Syncing' />
-          </Column>
-        </Demo>
-
-        <Demo title='Skeleton'>
-          <Column className='gap-4'>
-            <Row className='items-center gap-3'>
-              <Skeleton className='size-10 shrink-0 rounded-full' />
-
-              <Column className='gap-2'>
-                <Skeleton className='h-3 w-36' />
-                <Skeleton className='h-3 w-24' />
-              </Column>
-            </Row>
-
-            <Skeleton className='h-24 w-full rounded-2xl' />
           </Column>
         </Demo>
       </DemoGrid>

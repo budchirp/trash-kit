@@ -10,7 +10,6 @@ export const switchTrackStyle = cva(
         lg: 'h-7 w-14'
       },
       color: {
-        primary: 'has-checked:border-content-primary has-checked:bg-content-primary',
         secondary: 'has-checked:border-outline-hover has-checked:bg-surface-tertiary',
         accent: 'has-checked:border-outline-accent has-checked:bg-surface-accent',
         danger: 'has-checked:border-outline-danger has-checked:bg-surface-danger',
@@ -35,7 +34,6 @@ export const switchThumbStyle = cva(
         lg: 'size-[22px] peer-checked:translate-x-[30px]'
       },
       color: {
-        primary: 'peer-checked:bg-surface-primary',
         secondary: '',
         accent: '',
         danger: '',

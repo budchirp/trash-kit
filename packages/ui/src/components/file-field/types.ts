@@ -1,6 +1,3 @@
-import type { ComponentProps } from 'react'
+import type { InputProps } from '@/components/input'
 
-import type { InputSharedProps } from '@/components/input'
-
-export type FileFieldProps = InputSharedProps &
-  Omit<ComponentProps<'input'>, 'children' | 'color' | 'type'>
+export type FileFieldProps = Omit<InputProps, 'type'>

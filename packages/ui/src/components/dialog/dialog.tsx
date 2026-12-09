@@ -16,6 +16,7 @@ export const Dialog: React.FC<DialogProps> = ({
   children,
   className,
   backdropClassName,
+  color,
   size,
   role = 'dialog',
   'aria-label': ariaLabel,
@@ -35,7 +36,7 @@ export const Dialog: React.FC<DialogProps> = ({
       <DialogBackdrop transition className={cn(backdropStyle(), backdropClassName)} />
 
       <div className='fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4'>
-        <DialogPanel transition className={cn(dialogStyle({ size, className }))}>
+        <DialogPanel transition className={cn(dialogStyle({ color, size, className }))}>
           {children}
         </DialogPanel>
       </div>

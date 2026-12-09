@@ -1,6 +1,17 @@
 import type React from 'react'
 
-import { Column, Divider, Heading, IconBox, Row, Tag, Text } from '@trash-kit/ui'
+import {
+  Center,
+  Column,
+  Container,
+  Divider,
+  Heading,
+  IconBox,
+  Row,
+  Section,
+  Tag,
+  Text
+} from '@trash-kit/ui'
 
 import { Demo, DemoGrid, ShowcaseSection } from './demo'
 
@@ -23,6 +34,22 @@ export const Foundations: React.FC = (): React.ReactNode => {
           <Text className='text-content-tertiary'>
             Body text for supporting copy and descriptions.
           </Text>
+        </Demo>
+
+        <Demo title='Section, Container & Center' className='md:col-span-2'>
+          <Section
+            subsection
+            divider
+            title='Layout primitives'
+            description='Section groups content, Container constrains its width, and Center aligns it.'
+          >
+            <Container className='rounded-2xl border border-outline bg-surface-secondary py-8'>
+              <Center className='mx-auto gap-1'>
+                <Text className='text-sm font-medium'>Centered content</Text>
+                <Text className='text-xs text-content-tertiary'>Inside a container</Text>
+              </Center>
+            </Container>
+          </Section>
         </Demo>
 
         <Demo title='Tags'>

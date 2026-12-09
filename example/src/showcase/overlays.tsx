@@ -27,14 +27,43 @@ import { Demo, DemoGrid, ShowcaseSection } from './demo'
 
 export const Overlays: React.FC = (): React.ReactNode => {
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [dialogColor, setDialogColor] = useState<'primary' | 'secondary' | 'tertiary'>('secondary')
   const [backdropOpen, setBackdropOpen] = useState(false)
 
   return (
     <ShowcaseSection id='overlays' title='Overlays'>
       <DemoGrid>
-        <Demo title='Dialog & backdrop' className='md:col-span-2'>
+        <Demo title='Dialog colors & backdrop' className='md:col-span-2'>
           <Row className='flex-wrap gap-2'>
-            <Button onClick={() => setDialogOpen(true)}>Open dialog</Button>
+            <Button
+              onClick={() => {
+                setDialogColor('secondary')
+                setDialogOpen(true)
+              }}
+            >
+              Open secondary dialog
+            </Button>
+
+            <Button
+              color='secondary'
+              onClick={() => {
+                setDialogColor('primary')
+                setDialogOpen(true)
+              }}
+            >
+              Open primary dialog
+            </Button>
+
+            <Button
+              color='secondary'
+              onClick={() => {
+                setDialogColor('tertiary')
+                setDialogOpen(true)
+              }}
+            >
+              Open tertiary dialog
+            </Button>
+
             <Button color='secondary' onClick={() => setBackdropOpen(true)}>
               Open backdrop
             </Button>
@@ -43,6 +72,7 @@ export const Overlays: React.FC = (): React.ReactNode => {
           <Dialog
             open={dialogOpen}
             onClose={() => setDialogOpen(false)}
+            color={dialogColor}
             aria-label='Invite teammate'
           >
             <DialogContent>
@@ -64,7 +94,7 @@ export const Overlays: React.FC = (): React.ReactNode => {
               <Button
                 onClick={() => {
                   setDialogOpen(false)
-                  toast('Invitation sent', { color: 'success' })
+                  toast('Invitation sent')
                 }}
               >
                 Send invite
@@ -103,40 +133,32 @@ export const Overlays: React.FC = (): React.ReactNode => {
 
         <Demo title='Toasts'>
           <Row className='flex-wrap gap-2'>
+            <Button onClick={() => toast('Saved')}>Default</Button>
+
             <Button
-              color='success'
+              color='secondary'
               onClick={() =>
                 toast('Saved', {
-                  description: 'Your changes were applied.',
-                  color: 'success'
+                  description: 'Your changes were applied.'
                 })
               }
             >
-              Success
+              With description
             </Button>
 
             <Button
-              color='danger'
+              color='secondary'
               onClick={() =>
-                toast('Upload failed', {
-                  description: 'Check the file and try again.',
-                  color: 'danger'
+                toast('Invitation sent', {
+                  description: 'You can undo this for a few seconds.',
+                  action: {
+                    label: 'Undo',
+                    onClick: () => toast('Invitation withdrawn')
+                  }
                 })
               }
             >
-              Error
-            </Button>
-
-            <Button
-              color='warning'
-              onClick={() =>
-                toast('Storage almost full', {
-                  description: 'Free up space to keep syncing.',
-                  color: 'warning'
-                })
-              }
-            >
-              Warning
+              With action
             </Button>
           </Row>
         </Demo>

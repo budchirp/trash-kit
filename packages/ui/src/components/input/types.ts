@@ -12,12 +12,4 @@ export type InputSharedProps = Pick<VariantProps<typeof inputWrapperStyle>, 'col
   inputClassName?: string
 }
 
-export type InputProps =
-  | (InputSharedProps &
-      Omit<ComponentProps<'input'>, 'children' | 'color'> & {
-        textarea?: false
-      })
-  | (InputSharedProps &
-      Omit<ComponentProps<'textarea'>, 'children' | 'color'> & {
-        textarea: true
-      })
+export type InputProps = InputSharedProps & Omit<ComponentProps<'input'>, 'children' | 'color'>

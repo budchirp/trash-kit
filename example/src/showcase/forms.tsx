@@ -16,6 +16,7 @@ import {
   Select,
   Switch,
   Text,
+  Textarea,
   toast
 } from '@trash-kit/ui'
 
@@ -75,7 +76,7 @@ export const Forms: React.FC = (): React.ReactNode => {
 
             <Field name='bio'>
               <Label>Bio</Label>
-              <Input textarea rows={3} placeholder='A short bio.' />
+              <Textarea rows={3} placeholder='A short bio.' />
             </Field>
 
             <Field name='invalid' error='This email is already in use.'>
@@ -149,10 +150,10 @@ export const Forms: React.FC = (): React.ReactNode => {
                 Switches
               </Text>
 
-              <Switch color='primary' defaultChecked>
-                Primary
-              </Switch>
               <Switch defaultChecked>Accent</Switch>
+              <Switch color='secondary' defaultChecked>
+                Secondary
+              </Switch>
               <Switch size='sm' defaultChecked>
                 Small
               </Switch>
@@ -167,7 +168,12 @@ export const Forms: React.FC = (): React.ReactNode => {
               <FileField />
             </Field>
 
-            <Field name='documents'>
+            <Field name='file-secondary'>
+              <Label>Secondary file field</Label>
+              <FileField color='secondary' />
+            </Field>
+
+            <Field name='documents' className='lg:col-span-2'>
               <Label>Drop zone</Label>
               <DragAndDropFileField multiple description='PDF, PNG, or JPG.'>
                 Upload documents

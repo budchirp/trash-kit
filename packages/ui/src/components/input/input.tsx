@@ -7,11 +7,7 @@ import { Center } from '@/components/center'
 import { useOptionalFieldContext } from '@/components/field/context'
 import { cn } from '@/lib/cn'
 
-import {
-  inputElementStyle,
-  inputWrapperStyle,
-  textareaElementStyle
-} from '@/components/input/input.style'
+import { inputElementStyle, inputWrapperStyle } from '@/components/input/input.style'
 
 import type { InputProps } from '@/components/input/types'
 
@@ -24,7 +20,6 @@ export const Input: React.FC<InputProps> = ({
   id,
   disabled,
   required,
-  textarea = false,
   ...props
 }: InputProps): React.ReactNode => {
   const field = useOptionalFieldContext()
@@ -39,7 +34,7 @@ export const Input: React.FC<InputProps> = ({
     required: required ?? field?.required,
     'aria-invalid': props['aria-invalid'] ?? field?.invalid,
     'aria-describedby': props['aria-describedby'] ?? field?.describedBy,
-    className: cn(inputElementStyle, textarea && textareaElementStyle, inputClassName)
+    className: cn(inputElementStyle, inputClassName)
   }
 
   return (
@@ -47,18 +42,13 @@ export const Input: React.FC<InputProps> = ({
       htmlFor={fieldId}
       className={cn(
         inputWrapperStyle({ color, disabled: isDisabled }),
-        textarea ? 'min-h-24 items-start py-3' : 'min-h-10 items-center py-2.5',
-        'gap-4 px-4',
+        'min-h-10 items-center gap-4 px-4 py-2.5',
         className
       )}
     >
       {leading && <Center className='max-h-8 aspect-square'>{leading}</Center>}
 
-      {textarea ? (
-        <textarea {...(props as React.ComponentProps<'textarea'>)} {...sharedProps} />
-      ) : (
-        <input {...(props as React.ComponentProps<'input'>)} {...sharedProps} />
-      )}
+      <input {...props} {...sharedProps} />
 
       {trailing && <Center className='max-h-8'>{trailing}</Center>}
     </label>

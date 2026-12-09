@@ -62,12 +62,7 @@ export const Demo: React.FC<DemoProps> = ({
         {title}
       </Heading>
 
-      <div
-        className={cn(
-          'flex flex-1 flex-col justify-center gap-4 rounded-2xl border border-outline bg-surface-primary p-4',
-          contentClassName
-        )}
-      >
+      <div className={cn('flex flex-1 flex-col justify-center gap-4', contentClassName)}>
         {children}
       </div>
     </Column>

@@ -21,5 +21,3 @@ export const inputWrapperStyle = cva(
 )
 
 export const inputElementStyle = 'w-full bg-transparent outline-none placeholder:opacity-60'
-
-export const textareaElementStyle = 'min-h-20 resize-y'

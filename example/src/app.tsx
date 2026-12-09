@@ -1,6 +1,6 @@
 import type React from 'react'
 
-import { Column, Container, Heading, Row, Tag, Text } from '@trash-kit/ui'
+import { Column, Container, Text } from '@trash-kit/ui'
 
 import { Actions } from './showcase/actions'
 import { Data } from './showcase/data'
@@ -24,19 +24,7 @@ const sections = [
 
 export const App: React.FC = (): React.ReactNode => {
   return (
-    <main className='min-h-screen bg-surface-secondary pb-24'>
-      <header className='border-b border-outline bg-surface-primary'>
-        <Container className='py-12'>
-          <Column className='gap-5'>
-            <Row className='flex-wrap gap-2'>
-              <Tag color='accent'>@trash-kit/ui</Tag>
-            </Row>
-
-            <Heading size='h1'>Component showcase</Heading>
-          </Column>
-        </Container>
-      </header>
-
+    <main className='min-h-screen bg-surface-primary pb-24'>
       <Container className='flex gap-10 py-10'>
         <aside className='sticky top-6 hidden w-44 shrink-0 self-start lg:block'>
           <Column className='gap-0.5'>
@@ -48,7 +36,7 @@ export const App: React.FC = (): React.ReactNode => {
               <a
                 key={section.id}
                 href={`#${section.id}`}
-                className='group flex items-center gap-2 rounded-lg px-2 py-1 text-sm text-content-tertiary transition-colors hover:bg-surface-primary hover:text-content-primary'
+                className='group flex items-center gap-2 rounded-lg px-2 py-1 text-sm text-content-tertiary transition-colors hover:bg-surface-secondary hover:text-content-primary'
               >
                 <span className='font-mono text-[10px] text-content-tertiary/60 transition-colors group-hover:text-content-tertiary'>
                   {String(index + 1).padStart(2, '0')}

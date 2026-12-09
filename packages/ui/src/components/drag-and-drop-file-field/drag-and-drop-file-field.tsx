@@ -1,14 +1,15 @@
 'use client'
 
 import type React from 'react'
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 
-import { Box, BoxContent } from '@/components/box'
-import { Column } from '@/components/column'
 import { useOptionalFieldContext } from '@/components/field/context'
 import { Heading } from '@/components/heading'
+import { Column } from '@/components/column'
 import { Upload } from 'lucide-react'
 import { cn } from '@/lib/cn'
+
+import { inputWrapperStyle } from '@/components/input/input.style'
 
 import type { DragAndDropFileFieldProps } from '@/components/drag-and-drop-file-field/types'
 
@@ -31,7 +32,9 @@ export const DragAndDropFileField: React.FC<DragAndDropFileFieldProps> = ({
 
   const field = useOptionalFieldContext()
   const input = useRef<HTMLInputElement>(null)
+  const generatedId = useId()
   const isDisabled = disabled ?? field?.disabled
+  const fieldId = id ?? field?.id ?? generatedId
 
   const setSelectedFiles = (fileList: FileList) => {
     setFiles(Array.from(fileList))
@@ -55,6 +58,7 @@ export const DragAndDropFileField: React.FC<DragAndDropFileFieldProps> = ({
 
   return (
     <label
+      htmlFor={fieldId}
       onDragEnter={(event) => {
         event.preventDefault()
         setDragging(!isDisabled)
@@ -62,64 +66,56 @@ export const DragAndDropFileField: React.FC<DragAndDropFileFieldProps> = ({
       onDragOver={(event) => event.preventDefault()}
       onDragLeave={() => setDragging(false)}
       onDrop={handleDrop}
-      className={cn(isDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer', className)}
+      className={cn(
+        inputWrapperStyle({ color, disabled: isDisabled }),
+        'min-h-24 items-center px-6 py-4',
+        !isDisabled && 'cursor-pointer',
+        dragging && 'border-outline-accent hover:border-outline-accent',
+        className
+      )}
     >
-      <Box
-        color={color}
-        className={cn(
-          'border-dashed hover:border-outline-hover',
-          dragging && 'border-outline-accent',
-          contentClassName
+      <input
+        {...props}
+        ref={input}
+        name={name ?? field?.name}
+        id={fieldId}
+        type='file'
+        disabled={isDisabled}
+        required={required ?? field?.required}
+        aria-invalid={props['aria-invalid'] ?? field?.invalid}
+        aria-describedby={props['aria-describedby'] ?? field?.describedBy}
+        onChange={(event) => {
+          if (event.target.files) {
+            setSelectedFiles(event.target.files)
+          }
+
+          onChange?.(event)
+        }}
+        className='sr-only'
+      />
+
+      <Column className={cn('w-full gap-1', contentClassName)}>
+        <Heading size='h4' className='flex items-center gap-2'>
+          <Upload className='size-4 shrink-0 opacity-60' />
+          {children}
+        </Heading>
+
+        {description && files.length < 1 && (
+          <Heading size='h6' className='opacity-60'>
+            {description}
+          </Heading>
         )}
-      >
-        <BoxContent padding='none' className='p-8'>
-          <input
-            {...props}
-            ref={input}
-            name={name ?? field?.name}
-            id={id ?? field?.id}
-            type='file'
-            disabled={isDisabled}
-            required={required ?? field?.required}
-            aria-invalid={props['aria-invalid'] ?? field?.invalid}
-            aria-describedby={props['aria-describedby'] ?? field?.describedBy}
-            onChange={(event) => {
-              if (event.target.files) {
-                setSelectedFiles(event.target.files)
-              }
 
-              onChange?.(event)
-            }}
-            className='sr-only'
-          />
-
-          <Column className='justify-center gap-4'>
-            <Upload className='size-12 opacity-60' />
-
-            <Column>
-              <Heading size='h3'>{children}</Heading>
-              {description && files.length < 1 && (
-                <Heading size='h4' className='opacity-60'>
-                  {description}
-                </Heading>
-              )}
-
-              {files.length > 0 && (
-                <Column className='gap-1 opacity-60'>
-                  {files.map((file) => (
-                    <span
-                      key={`${file.name}-${file.size}-${file.lastModified}`}
-                      className='truncate'
-                    >
-                      {file.name}
-                    </span>
-                  ))}
-                </Column>
-              )}
-            </Column>
+        {files.length > 0 && (
+          <Column className='gap-1 pt-1 opacity-60'>
+            {files.map((file) => (
+              <span key={`${file.name}-${file.size}-${file.lastModified}`} className='truncate'>
+                {file.name}
+              </span>
+            ))}
           </Column>
-        </BoxContent>
-      </Box>
+        )}
+      </Column>
     </label>
   )
 }

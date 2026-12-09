@@ -7,8 +7,8 @@ import { toast as sonnerToast } from 'sonner'
 import { Box, BoxContent } from '@/components/box'
 import { Button } from '@/components/button'
 import { Column } from '@/components/column'
-
-import type { Color } from '@/lib/variants'
+import { Heading } from '@/components/heading'
+import { Text } from '../text'
 
 export type ToastAction = {
   label: string
@@ -17,21 +17,20 @@ export type ToastAction = {
 
 export type ToastOptions = {
   description?: ReactNode
-  color?: Color
   duration?: number
   action?: ToastAction
 }
 
 export const toast = (title: ReactNode, options: ToastOptions = {}) => {
-  const { description, color = 'secondary', duration, action } = options
+  const { description, duration, action } = options
 
   return sonnerToast.custom(
     (): React.ReactElement => (
-      <Box color={color} className='w-72 shadow-2xl md:w-lg'>
-        <BoxContent className='gap-3'>
-          <Column className='gap-1'>
-            <div className='font-medium'>{title}</div>
-            {description && <div className='text-sm opacity-80'>{description}</div>}
+      <Box color='secondary' className='w-full shadow-2xl md:w-lg'>
+        <BoxContent className='gap-2'>
+          <Column>
+            <Heading size='h4'>{title}</Heading>
+            {description && <Text className='text-sm text-content-tertiary'>{description}</Text>}
           </Column>
 
           {action && (

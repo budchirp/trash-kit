@@ -18,27 +18,25 @@ npm install @headlessui/react lucide-react
 @source "../node_modules/@trash-kit/ui";
 ```
 
-Point `@source` at the installed package, or at `packages/ui/src` in a workspace.
-
 ## Colors
 
 Color props accept `primary`, `secondary`, `accent`, `danger`, `success`, and `warning` where a component supports them.
 
-`Input` accepts `primary` and `secondary`. `Select` always uses the secondary surface. `Progress` accepts `primary`, `secondary`, and `accent`.
+`Input`, `Textarea`, and `FileField` accept `primary` and `secondary`. `Dialog` accepts `primary`, `secondary`, and `tertiary` (defaulting to `secondary`). `Select` always uses the secondary surface. `Progress` accepts `primary`, `secondary`, and `accent`.
 
 ## Components
 
-| Group      | Components                                                                                                   |
-| ---------- | ------------------------------------------------------------------------------------------------------------ |
-| Layout     | `Column`, `Row`, `Center`, `Container`, `Grid`, `Section`, `Divider`                                         |
-| Typography | `Heading`, `Text`, `Label`                                                                                   |
-| Surfaces   | `Box`, `BoxContent`, `Tag`, `IconBox`                                                                        |
-| Actions    | `Button`, `Spinner`                                                                                          |
-| Forms      | `Field`, `Input`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Radio`, `FileField`, `DragAndDropFileField` |
-| Overlays   | `Dialog`, `DialogContent`, `DialogActions`, `Backdrop`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`     |
-| Navigation | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `Breadcrumb`, `Pagination`, `Accordion`                    |
-| Feedback   | `Alert`, `toast`, `ToastProvider`, `Progress`, `Skeleton`                                                    |
-| Data       | `Avatar`, `AvatarGroup`                                                                                      |
+| Group      | Components                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Layout     | `Column`, `Row`, `Center`, `Container`, `Grid`, `Section`, `Divider`                                                     |
+| Typography | `Heading`, `Text`, `Label`                                                                                               |
+| Surfaces   | `Box`, `BoxContent`, `Tag`, `IconBox`                                                                                    |
+| Actions    | `Button`, `Spinner`                                                                                                      |
+| Forms      | `Field`, `Input`, `Textarea`, `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Radio`, `FileField`, `DragAndDropFileField` |
+| Overlays   | `Dialog`, `DialogContent`, `DialogActions`, `Backdrop`, `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`                 |
+| Navigation | `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`, `Breadcrumb`, `Accordion`                                              |
+| Feedback   | `Alert`, `toast`, `ToastProvider`, `Progress`                                                                            |
+| Data       | `Avatar`, `AvatarGroup`                                                                                                  |
 
 ## Usage
 
@@ -65,19 +63,11 @@ Color props accept `primary`, `secondary`, `accent`, `danger`, `success`, and `w
 </Dialog>
 ```
 
-`Box`, `BoxContent`, `Dialog`, `DialogContent`, and `DialogActions` keep content and separators separate: the outer part owns the border and radius, and the inner parts own padding.
-
-## Migration
-
-See [MIGRATION.md](../../MIGRATION.md) for the agent-ready migration guide.
-
 ## Development
 
 ```bash
 npm run dev          # watch the library build
 npm run dev:example  # run the Vite example
-npm run typecheck
-npm run check
 npm run build
 npm run build:example
 ```

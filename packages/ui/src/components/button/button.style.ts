@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const buttonStyle = cva(
-  'flex items-center justify-center gap-2 rounded-full cursor-pointer w-fit font-medium transition-all duration-300 border active:scale-95 disabled:opacity-50 disabled:pointer-events-none',
+  'flex items-center justify-center gap-2 rounded-full cursor-pointer w-fit font-medium transition-all duration-300 border active:scale-97 disabled:opacity-50 disabled:pointer-events-none',
   {
     variants: {
       shape: {
