@@ -5,7 +5,7 @@ import type React from 'react'
 import { X } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
-import { alertIconStyle, alertStyle } from '@/components/alert/alert.style'
+import { alertStyle } from '@/components/alert/alert.style'
 import { IconBox } from '@/components/icon-box'
 
 import type { AlertProps } from '@/components/alert/types'
@@ -24,11 +24,7 @@ export const Alert: React.FC<AlertProps> = ({
   return (
     <div {...props} role='alert' className={cn(alertStyle({ color, className }))}>
       {icon && (
-        <IconBox
-          color={color ?? 'accent'}
-          size='sm'
-          className={alertIconStyle({ color: color ?? 'accent' })}
-        >
+        <IconBox color={color ?? 'accent'} size='sm'>
           {icon}
         </IconBox>
       )}
