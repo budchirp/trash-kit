@@ -44,7 +44,7 @@ export const Field: React.FC<FieldProps> = ({
         </Column>
 
         {error && (
-          <div id={`${fieldId}-error`} className='text-sm text-content-danger'>
+          <div id={`${fieldId}-error`} className='text-content-danger'>
             {error}
           </div>
         )}

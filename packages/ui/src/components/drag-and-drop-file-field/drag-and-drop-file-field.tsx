@@ -12,6 +12,7 @@ import { cn } from '@/lib/cn'
 import { inputWrapperStyle } from '@/components/input/input.style'
 
 import type { DragAndDropFileFieldProps } from '@/components/drag-and-drop-file-field/types'
+import { Text } from '../text'
 
 export const DragAndDropFileField: React.FC<DragAndDropFileFieldProps> = ({
   children = 'Choose files',
@@ -97,13 +98,12 @@ export const DragAndDropFileField: React.FC<DragAndDropFileFieldProps> = ({
       <Column className={cn('w-full gap-1', contentClassName)}>
         <Heading size='h4' className='flex items-center gap-2'>
           <Upload className='size-4 shrink-0 opacity-60' />
+
           {children}
         </Heading>
 
         {description && files.length < 1 && (
-          <Heading size='h6' className='opacity-60'>
-            {description}
-          </Heading>
+          <Text className='text-sm text-content-tertiary'>{description}</Text>
         )}
 
         {files.length > 0 && (
