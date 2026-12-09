@@ -1,9 +1,11 @@
 export const release = (scope) => {
   return {
     tagFormat: `@trash-kit/${scope}-v\${version}`,
+    gitNotes: false,
     plugins: [
       [
         '@semantic-release/commit-analyzer',
+        
         {
           preset: 'conventionalcommits',
           releaseRules: [
@@ -26,7 +28,7 @@ export const release = (scope) => {
         '@semantic-release/git',
         {
           assets: ['package.json', 'CHANGELOG.md'],
-          message: `chore(release): @trash-kit/${scope} v\${nextRelease.version} [skip ci]\n\n\${nextRelease.notes}`
+          message: `chore(release): @trash-kit/${scope} v\${nextRelease.version} [skip ci]\n\n\${nextRelease.notes}`,
         }
       ]
     ]
