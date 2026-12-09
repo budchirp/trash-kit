@@ -7,6 +7,7 @@ export const boxStyle = cva(
       color: {
         primary: 'bg-surface-primary text-content-primary border-outline',
         secondary: 'bg-surface-secondary text-content-primary border-outline',
+        tertiary: 'bg-surface-tertiary text-content-primary border-outline',
         accent: 'bg-surface-accent text-surface-content-accent border-outline-accent',
         danger: 'bg-surface-danger text-surface-content-danger border-outline-danger',
         success: 'bg-surface-success text-surface-content-success border-outline-success',
@@ -30,6 +31,11 @@ export const boxStyle = cva(
       {
         clickable: true,
         color: 'secondary',
+        className: 'hover:bg-surface-tertiary hover:border-outline-hover'
+      },
+      {
+        clickable: true,
+        color: 'tertiary',
         className: 'hover:bg-surface-tertiary hover:border-outline-hover'
       },
       {
