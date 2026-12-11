@@ -7,6 +7,7 @@ export const iconBoxStyle = cva(
       color: {
         primary: 'border-outline bg-surface-primary text-content-primary',
         secondary: 'border-outline bg-surface-secondary text-content-primary',
+        tertiary: 'border-outline bg-surface-tertiary text-content-primary',
         accent: 'border-outline-accent bg-surface-accent text-surface-content-accent',
         danger: 'border-outline-danger bg-surface-danger text-surface-content-danger',
         success: 'border-outline-success bg-surface-success text-surface-content-success',
